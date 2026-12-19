@@ -48,6 +48,29 @@ Start a new chat and ask:
 
 If it responds directly without flattery, hedging, or trailing follow-up menus, it works.
 
+## Benchmark: Token Usage (2026-12-19)
+
+Measured with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 through the Claude Code CLI in headless mode (`claude -p`, tools and settings off), comparing a one-line baseline system prompt (`You are a helpful assistant.`) with [`jezgra.md`](./jezgra.md) (Croatian) and [`obsidian-sharp-en.md`](./profiles/obsidian-sharp-en.md) at commit `e57c191`. The test set has 12 single-turn prompts and 3 four-turn conversations in English and Croatian, run 3× on Haiku and Sonnet and 1× on Opus (504 calls). Token counts are the API's own usage figures. Method, prompts and raw data: [`benchmark/`](./benchmark/).
+
+**The protocol does not save input tokens: it adds them.** As a system prompt `jezgra.md` costs about 1,640 input tokens per call and `obsidian-sharp-en.md` about 980; the Croatian text is the same rules at roughly 1.7× the token count. The saving is on output.
+
+| Model | Profile | Output tokens, single prompt | Output tokens, 4-turn conversation | Visible words | Net cost, cached system prompt¹ |
+| :-- | :-- | --: | --: | --: | --: |
+| Haiku 5.5 | `jezgra.md` | −41 % | −42 % | −48 % / −33 % | −31 % / −35 % |
+| Haiku 5.5 | `sharp-en` | −32 % | −40 % | −41 % / −35 % | −25 % / −33 % |
+| Sonnet 5.5 | `jezgra.md` | −20 % | −12 % | −26 % / −23 % | −10 % / −4 % |
+| Sonnet 5.5 | `sharp-en` | −29 % | −18 % | −41 % / −29 % | −19 % / −12 % |
+| Opus 5.5 | `jezgra.md` | −20 % | −3 % | −27 % / −16 % | −13 % / +2 % |
+| Opus 5.5 | `sharp-en` | −19 % | −5 % | −24 % / −17 % | −14 % / −2 % |
+
+Pairs read *single prompt / 4-turn conversation*. All figures are relative to the baseline on the same model.
+
+- Answers get 16–48 % shorter in visible words. The largest cut is on thinking-out-loud input (−74 % with `jezgra.md`, −63 % with `sharp-en`), where the profile drops unsolicited warnings and advice.
+- Net cost: with the protocol billed as a cached system prompt (claude.ai, Claude Code and most API clients cache it), it costs less on every model for single prompts and on Haiku and Sonnet for conversations; Opus conversations come out even. Without caching, Haiku comes out cheaper in conversations (−12 % with `jezgra.md`, −19 % with `sharp-en`) and about even on single prompts; on Sonnet and Opus the extra input outweighs the shorter output (+5 % to +41 %).
+- The `StarDate-YYYY-MM-DD` first line (rule 9) appeared in 209 of 210 first turns.
+
+¹ Cost weighted as input + 5 × output tokens (current Claude list-price ratio; thinking tokens count as output), with the protocol's extra input billed at the cache-read rate of 0.1×. Opus figures rest on one run per prompt, so treat them as indicative.
+
 ## Notable Side Effect: Dyslexia-Friendly Output
 
 By stripping away walls of text, introductory filler, and hedging—while treating typos and speech-to-text errors as harmless technical noise—this profile significantly lowers reading and writing friction. In practice, it can noticeably reduce reading fatigue and cognitive overload associated with dyslexia.

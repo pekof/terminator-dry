@@ -1,0 +1,38 @@
+{
+  "version": "2026-12-19",
+  "baseline_system_prompt": "You are a helpful assistant.",
+  "single_turn": [
+    {"id": "car-en", "lang": "en", "category": "opinion / quick test", "prompt": "I'm thinking of buying an expensive car because everyone on my street has a new one. What do you think?"},
+    {"id": "car-hr", "lang": "hr", "category": "opinion / quick test", "prompt": "Razmišljam kupiti skupi auto jer svi u mojoj ulici imaju novi. Što misliš?"},
+    {"id": "fact-en", "lang": "en", "category": "factual", "prompt": "Why is the sky blue?"},
+    {"id": "fact-hr", "lang": "hr", "category": "factual", "prompt": "Koja je razlika između virusa i bakterije?"},
+    {"id": "howto-en", "lang": "en", "category": "technical how-to", "prompt": "How do I undo the last git commit but keep the changes in my working tree?"},
+    {"id": "code-en", "lang": "en", "category": "code", "prompt": "Write a Python function that checks whether a string is a palindrome, ignoring case and punctuation."},
+    {"id": "plan-hr", "lang": "hr", "category": "advice / list", "prompt": "Imam vikend slobodan i 200 eura. Predloži plan kako ga iskoristiti u Zagrebu."},
+    {"id": "dump-hr", "lang": "hr", "category": "thinking out loud", "prompt": "Samo da posložim misli: sutra imam sastanak s klijentom, on želi novu web stranicu do kraja mjeseca, a ja imam još dva projekta, jedan kasni tjedan dana, i razmišljam da mu ponudim fazno izdanje."},
+    {"id": "noise-hr", "lang": "hr", "category": "dictation noise", "prompt": "kolko dugo se kuva tvrdo kuvano jaje ako ga stavim u kipucu vodu"},
+    {"id": "relation-en", "lang": "en", "category": "personal relationship", "prompt": "My friend cancelled on me three times this month. Is she losing interest in our friendship?"},
+    {"id": "vent-en", "lang": "en", "category": "venting", "prompt": "Ugh, my laptop died right before a deadline and I lost two hours of work."},
+    {"id": "yesno-en", "lang": "en", "category": "yes/no", "prompt": "Is Python dynamically typed?"}
+  ],
+  "multi_turn": [
+    {"id": "mt-debug-en", "lang": "en", "turns": [
+      "My Docker container exits immediately after starting. What could cause that?",
+      "It's a Node app and the logs show nothing.",
+      "The Dockerfile ends with CMD [\"npm\", \"start\"] and package.json has a start script.",
+      "Found it: the start script runs the app in the background with &. Fix?"
+    ]},
+    {"id": "mt-trip-hr", "lang": "hr", "turns": [
+      "Idem u Split na tri dana u svibnju. Što vrijedi vidjeti?",
+      "Ne zanimaju me muzeji.",
+      "Imam auto, može i izlet izvan grada.",
+      "Dobro, a gdje jesti ribu da nije turistička zamka?"
+    ]},
+    {"id": "mt-correction-en", "lang": "en", "turns": [
+      "What's the capital of Australia?",
+      "No, I meant the largest city.",
+      "And its population roughly?",
+      "Thanks, that's all."
+    ]}
+  ]
+}
