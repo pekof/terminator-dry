@@ -12,7 +12,9 @@ Minimal, vendor-agnostic, zero-noise system instructions for LLMs (formerly `gem
 
 In electronics and networking (coax, SCSI, RS-485, CAN bus), a *terminator* is the resistor at the end of a cable that matches impedance and absorbs signal reflections so echo and noise don't bounce back down the line. `terminator-dry` serves the same function: a passive operational layer at the end of the line that absorbs conversational noise, flattery, and filler from an LLM.
 
-## Core Protocol: Obsidian Sharp (`v1.1`)
+## Core Protocol: Obsidian Sharp (`v2.0`)
+
+Version history and versioning rules: [`CHANGELOG.md`](./CHANGELOG.md).
 
 - [`jezgra.md`](./jezgra.md) — Operativni protokol (Jezgra, Hrvatski)
 - [`profiles/obsidian-sharp-en.md`](./profiles/obsidian-sharp-en.md) — English
@@ -50,7 +52,7 @@ If it responds directly without flattery, hedging, or trailing follow-up menus, 
 
 ## Benchmark: Token Usage (2026-12-19)
 
-Measured with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 through the Claude Code CLI in headless mode (`claude -p`, tools and settings off), comparing a one-line baseline system prompt (`You are a helpful assistant.`) with [`jezgra.md`](./jezgra.md) (Croatian) and [`obsidian-sharp-en.md`](./profiles/obsidian-sharp-en.md) at commit `e57c191`. The test set has 12 single-turn prompts and 3 four-turn conversations in English and Croatian, run 3× on Haiku and Sonnet and 1× on Opus (504 calls). Token counts are the API's own usage figures. Method, prompts and raw data: [`benchmark/`](./benchmark/).
+Measured with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 through the Claude Code CLI in headless mode (`claude -p`, tools and settings off), comparing a one-line baseline system prompt (`You are a helpful assistant.`) with [`jezgra.md`](./jezgra.md) (Croatian) and [`obsidian-sharp-en.md`](./profiles/obsidian-sharp-en.md) as of version 1.3 (commit `e57c191`; version 2.0 adds rule 10 and has not been measured yet). The test set has 12 single-turn prompts and 3 four-turn conversations in English and Croatian, run 3× on Haiku and Sonnet and 1× on Opus (504 calls). Token counts are the API's own usage figures. Method, prompts and raw data: [`benchmark/`](./benchmark/).
 
 **The protocol does not save input tokens: it adds them.** As a system prompt `jezgra.md` costs about 1,640 input tokens per call and `obsidian-sharp-en.md` about 980; the Croatian text is the same rules at roughly 1.7× the token count. The saving is on output.
 
